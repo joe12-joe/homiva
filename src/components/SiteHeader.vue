@@ -104,18 +104,56 @@ onBeforeUnmount(() => {
         <span class="logo-text">HOMI<span>VA</span></span>
       </a>
 
-      <ul class="nav-menu" :class="{ open: menuOpen }">
-        <li v-for="link in navLinks" :key="link.href">
-          <a
-            :href="link.href"
-            class="nav-link"
-            :class="{ active: activeSection === link.href.slice(1) }"
-            @click="closeMenu"
-          >
-            {{ t(link.label) }}
+      <div class="nav-menu" :class="{ open: menuOpen }" id="nav-menu">
+        <ul class="nav-links">
+          <li v-for="link in navLinks" :key="link.href">
+            <a
+              :href="link.href"
+              class="nav-link"
+              :class="{ active: activeSection === link.href.slice(1) }"
+              @click="closeMenu"
+            >
+              {{ t(link.label) }}
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-menu-foot">
+          <a href="#contact" class="btn btn-accent nav-menu-cta" @click="closeMenu">
+            {{ t("Get a Free Quote") }}
           </a>
-        </li>
-      </ul>
+          <button
+            v-if="supabaseReady && !user"
+            type="button"
+            class="nav-bookings nav-menu-account"
+            @click="authOpen = true"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" />
+            </svg>
+            <span>{{ t("Account") }}</span>
+          </button>
+          <div class="nav-menu-toggles">
+            <button
+              class="lang-toggle"
+              :aria-label="lang === 'sw' ? 'Switch to English' : 'Switch to Kiswahili'"
+              :aria-pressed="lang === 'sw'"
+              @click="toggleLang"
+            >
+              {{ lang === "sw" ? "English" : "Kiswahili" }}
+            </button>
+            <button
+              class="theme-toggle"
+              :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+              :aria-pressed="theme === 'dark'"
+              @click="toggleTheme"
+            >
+              {{ theme === "dark" ? "Light" : "Dark" }}
+            </button>
+          </div>
+        </div>
+      </div>
 
       <a href="#contact" class="btn btn-accent nav-cta">{{ t("Get a Free Quote") }}</a>
 
@@ -134,7 +172,7 @@ onBeforeUnmount(() => {
         <button
           v-if="supabaseReady && !user"
           type="button"
-          class="nav-bookings"
+          class="nav-bookings nav-account"
           :aria-label="t('Account')"
           @click="authOpen = true"
         >
@@ -147,7 +185,7 @@ onBeforeUnmount(() => {
         <button
           v-if="supabaseReady && user"
           type="button"
-          class="nav-bookings"
+          class="nav-bookings nav-user"
           :aria-label="t('My Bookings')"
           @click="openBookings"
         >

@@ -234,6 +234,10 @@
       overflow-x: hidden;
     }
 
+    #app {
+      overflow-x: clip;
+    }
+
     img {
       max-width: 100%;
       display: block;
@@ -579,6 +583,16 @@
       align-items: center;
       gap: 4px;
       margin-inline: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-menu-foot {
+      display: none;
     }
 
     .nav-link {
@@ -1548,7 +1562,7 @@
       background: var(--white);
       border: 1px solid var(--gray-100);
       border-radius: var(--radius-lg);
-      padding: 30px 26px;
+      padding: clamp(24px, 4vw, 30px) clamp(20px, 4vw, 26px);
       display: flex;
       flex-direction: column;
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
@@ -1588,7 +1602,7 @@
 
     .price-val {
       font-family: var(--font-heading);
-      font-size: 2.7rem;
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
       font-weight: 800;
       color: var(--blue-800);
       line-height: 1;
@@ -2808,10 +2822,10 @@
         top: 0;
         background: var(--white);
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 6px;
         z-index: 1001;
-        padding: 90px 24px 40px;
+        padding: 92px 24px 40px;
         transform: translateX(100%);
         transition: transform 0.45s var(--ease);
         box-shadow: var(--shadow-lg);
@@ -2819,6 +2833,11 @@
       }
       .nav-menu.open {
         transform: none;
+      }
+      .nav-links {
+        width: 100%;
+        flex-direction: column;
+        gap: 6px;
       }
       .nav-link {
         font-size: 1.15rem;
@@ -2830,11 +2849,41 @@
         left: 40%;
         right: 40%;
       }
+      .nav-menu-foot {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        width: 100%;
+        margin-top: 30px;
+        padding-top: 24px;
+        border-top: 1px solid var(--gray-100);
+      }
+      .nav-menu-foot .nav-menu-cta,
+      .nav-menu-foot .nav-menu-account {
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-menu-toggles {
+        display: flex;
+        gap: 10px;
+      }
+      .nav-menu-toggles .lang-toggle,
+      .nav-menu-toggles .theme-toggle {
+        flex: 1;
+        text-align: center;
+      }
       .nav-toggle {
         display: flex;
       }
       .nav-cta {
         margin-left: auto;
+      }
+      .nav-actions .lang-toggle,
+      .nav-actions .theme-toggle,
+      .nav-actions .nav-account,
+      .nav-actions .nav-user {
+        display: none;
       }
     }
 
@@ -2851,10 +2900,53 @@
       .logo-text {
         font-size: 1.15rem;
       }
+      .logo-mark {
+        width: 34px;
+        height: 34px;
+      }
       .lang-toggle,
       .theme-toggle {
         font-size: 0.68rem;
         padding: 8px 11px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        gap: 8px;
+      }
+      .logo {
+        gap: 8px;
+      }
+      .logo-text {
+        font-size: 1rem;
+      }
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+      }
+      .nav-actions {
+        gap: 6px;
+      }
+      .nav-actions .nav-bookings {
+        padding: 8px 10px;
+      }
+      .nav-toggle {
+        padding: 6px;
+      }
+      .nav-toggle span {
+        width: 22px;
+      }
+      .wizard-indicator {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 8px;
+      }
+      .wizard-indicator li + li::before {
+        width: 10px;
+      }
+      .wizard-label {
+        font-size: 0.68rem;
       }
     }
 
