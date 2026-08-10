@@ -2815,7 +2815,7 @@
       }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1280px) {
       .nav-menu {
         position: fixed;
         inset: 0;
@@ -2884,6 +2884,31 @@
       .nav-actions .nav-account,
       .nav-actions .nav-user {
         display: none;
+      }
+    }
+
+    @media (min-width: 1281px) and (max-width: 1440px) {
+      .navbar {
+        gap: 14px;
+      }
+      .nav-cta {
+        display: none;
+      }
+      .nav-actions {
+        gap: 7px;
+      }
+      .nav-link {
+        padding: 10px 9px;
+        font-size: 0.88rem;
+      }
+      .lang-toggle,
+      .theme-toggle {
+        padding: 8px 12px;
+        font-size: 0.73rem;
+      }
+      .nav-bookings {
+        padding: 8px 11px;
+        font-size: 0.76rem;
       }
     }
 
